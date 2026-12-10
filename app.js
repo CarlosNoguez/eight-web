@@ -67,7 +67,6 @@
     staffKicker: "For the team", staffTitle: "Are you part of the Eight team?",
     staffBody: "The backoffice is the internal tool to moderate and see how Eight is doing. You sign in only with a staff account (admin or analyst) and two-step verification.",
     staff1: "Overview: do people feel heard?", staff2: "Moderation: reports and automatic blocks.", staff3: "Users: an account’s profile, by email.", staff4: "Audit: every decision, recorded.",
-    staffNote: "On the team but no access yet? Ask the person who runs Eight.",
     staffCta: "Open the backoffice",
     staffAlt: "45-second video with sample data: signing in with two-step verification, the overview, the moderation queue, an account’s profile and the audit log.",
     safeKicker: "Safety",

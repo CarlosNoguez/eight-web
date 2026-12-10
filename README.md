@@ -1,29 +1,22 @@
-﻿# Eight — presentation site
+# Eight — web
 
-Static landing page for **Eight** (8 minutes. Someone listens.). Spanish by default; English via `?lang=en` or the language toggle. No build step, no dependencies, no external services.
+Página estática de presentación de Eight (ES por defecto, EN con el selector o `?lang=en`). Sin build, sin dependencias, sin servicios externos. Publicada con GitHub Pages desde `main`.
 
-## Local preview
+- `index.html` · `styles.css` · `app.js` · `fonts/` (Fraunces y Source Sans 3, SIL OFL 1.1, ver `fonts/OFL.txt`).
+- Probar local: `npx serve .` y abrir el navegador.
+- El formulario de beta **no envía ni guarda nada**.
 
-`ash
-npx serve .
-`
+## Videos
 
-Then open the URL printed (usually http://localhost:3000).
+Las secciones de video aparecen solas cuando el archivo existe. Si no está, no se muestra nada.
 
-## Contents
+| Archivo | Dónde aparece |
+|---|---|
+| `assets/video/eight-30s.mp4` | Sección "Mirá qué es Eight", debajo del inicio (vertical 9:16, se reproduce sin sonido cuando está en pantalla) |
+| `assets/video/eight-backoffice.mp4` | Bloque "¿Sos parte del equipo de Eight?" dentro de "Detrás de Eight" (horizontal 16:9, no arranca solo) |
 
-- `index.html` · `styles.css` · `app.js`
-- `fonts/` — Fraunces and Source Sans 3 (see `fonts/OFL.txt`)
-- `.nojekyll` — so GitHub Pages serves files as-is
+Exportalos en MP4 (H.264). Si pesan más de 8 MB: `ffmpeg -i in.mp4 -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 96k -movflags +faststart out.mp4`.
 
-## Beta form
+## Backoffice
 
-The closed-beta form **does not send or store** the email. It only validates locally and shows a thank-you message. Wiring it to a real backend is out of scope for this repo.
-
-## Legal links
-
-Privacy, Terms and Community guidelines are marked as drafts until published.
-
-## GitHub Pages
-
-Published from `main` at the repository root: https://carlosnoguez.github.io/eight-web/
+El botón "Entrar al backoffice" está oculto hasta que el backoffice tenga una URL pública. Para activarlo, poné la dirección en `BACKOFFICE_URL` dentro de `app.js`.

@@ -30,6 +30,7 @@
     <nav class="nav__links" aria-label="Secciones" data-i18n-attr="aria-label:navLabel">
       <a href="#como" data-i18n="navHow">Cómo funciona</a>
       <a href="#seguridad" data-i18n="navSafety">Seguridad</a>
+      <a href="#equipo" data-i18n="navTeam">Detrás de Eight</a>
       <a href="#faq" data-i18n="navFaq">Preguntas</a>
     </nav>
     <div class="nav__end">
@@ -109,6 +110,19 @@
           </div>
         </div>
       </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 1b. VIDEO (se muestra solo cuando existe assets/video/eight-30s.mp4) -->
+<section class="film" id="video" aria-labelledby="film-title" hidden>
+  <div class="wrap">
+    <header class="sec-head sec-head--center">
+      <p class="kicker" data-i18n="filmKicker">En 30 segundos</p>
+      <h2 id="film-title" class="h2" data-i18n="filmTitle">Mirá qué es Eight.</h2>
+    </header>
+    <div class="film__frame film__frame--tall">
+      <video class="film__video" data-video="assets/video/eight-30s.mp4" data-autoplay playsinline muted loop preload="metadata" controls aria-label="Video de 30 segundos: alguien escribe un mensaje y lo borra; después abre Eight y conversa ocho minutos con una persona que lo escucha." data-i18n-attr="aria-label:filmAlt"></video>
     </div>
   </div>
 </section>
@@ -290,8 +304,59 @@
           <li data-i18n="isnt3">No es una red social: no hay seguidores, ni feed, ni likes.</li>
           <li data-i18n="isnt4">No es una app de citas.</li>
         </ul>
-        <p class="isnt__help" data-i18n="isntHelp">En la sección Ayuda de la app vas a encontrar recursos oficiales de tu país. Si estás en peligro, contactá a los servicios de emergencia locales.</p>
+        <p class="isnt__help" data-i18n="isntHelp">En la sección Ayuda de la app podés llamar con un toque a emergencias de tu país o a tus números importantes. Si estás en peligro, llamá ya mismo a emergencias.</p>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 6b. DETRÁS DE EIGHT: datos, moderación y equipo -->
+<section class="team" id="equipo" aria-labelledby="team-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="teamKicker">Detrás de Eight</p>
+      <h2 id="team-title" class="h2" data-i18n="teamTitle">Cómo cuidamos tus datos y cómo moderamos.</h2>
+      <p class="body" data-i18n="teamBody">Lo que pasa del otro lado, contado sin vueltas: quién ve qué y cómo se toman las decisiones.</p>
+    </header>
+    <div class="team__grid">
+      <article class="team__card">
+        <h3 class="h3" data-i18n="dataTitle">Cómo llevamos tus datos</h3>
+        <ul class="team__list">
+          <li data-i18n="data1">Las otras personas solo ven tu nombre. Tu país y tu rango de edad, solo si vos querés.</li>
+          <li data-i18n="data2">Tu email y tu fecha de nacimiento nunca se muestran a otras personas.</li>
+          <li data-i18n="data3">Las métricas de uso nunca incluyen el contenido de tus mensajes.</li>
+          <li data-i18n="data4">Los datos de tu cuenta los ve solo el equipo de Eight, para la seguridad, la moderación y el soporte. No se venden ni se comparten.</li>
+          <li data-i18n="data5">Podés borrar tu cuenta desde la app cuando quieras.</li>
+        </ul>
+      </article>
+      <article class="team__card">
+        <h3 class="h3" data-i18n="modTitle">Cómo moderamos</h3>
+        <ol class="team__steps">
+          <li data-i18n="mod1">Cada mensaje pasa por una revisión automática antes de llegar a la otra persona.</li>
+          <li data-i18n="mod2">Los reportes y los mensajes bloqueados llegan a una cola que el equipo revisa, del más viejo al más nuevo.</li>
+          <li data-i18n="mod3">Las decisiones van de menor a mayor: descartar, advertir, strike, restringir o suspender. Las más fuertes piden confirmación.</li>
+          <li data-i18n="mod4">Comprar algo en Eight nunca borra un strike ni una sanción.</li>
+          <li data-i18n="mod5">Cada acción del equipo queda registrada en una auditoría, con quién la hizo y cuándo.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="staff">
+      <div class="staff__copy">
+        <p class="kicker kicker--light" data-i18n="staffKicker">Para el equipo</p>
+        <h3 class="staff__title" data-i18n="staffTitle">¿Sos parte del equipo de Eight?</h3>
+        <p class="body--light" data-i18n="staffBody">El backoffice es la herramienta interna para moderar y ver cómo está funcionando Eight. Se entra solo con una cuenta de staff (admin o analyst) y verificación en dos pasos.</p>
+        <ul class="staff__list">
+          <li data-i18n="staff1">Resumen: ¿la gente se siente escuchada?</li>
+          <li data-i18n="staff2">Moderación: reportes y bloqueos automáticos.</li>
+          <li data-i18n="staff3">Usuarios: la ficha de una cuenta, por email.</li>
+          <li data-i18n="staff4">Auditoría: cada decisión, registrada.</li>
+        </ul>
+        <p class="staff__note" data-i18n="staffNote">¿Sos del equipo y todavía no tenés acceso? Pedíselo a la persona que administra Eight.</p>
+        <a class="btn staff__btn" data-backoffice href="#" hidden data-i18n="staffCta">Entrar al backoffice</a>
+      </div>
+      <div class="film__frame film__frame--wide" data-video-wrap hidden>
+        <video class="film__video" data-video="assets/video/eight-backoffice.mp4" playsinline muted preload="metadata" controls aria-label="Video de 45 segundos con datos de ejemplo: el ingreso con verificación en dos pasos, el resumen, la cola de moderación, la ficha de una cuenta y la auditoría." data-i18n-attr="aria-label:staffAlt"></video>
+      </div>
     </div>
   </div>
 </section>

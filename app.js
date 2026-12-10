@@ -5,7 +5,7 @@
 
   var EN = {
     skip: "Skip to content",
-    navHow: "How it works", navSafety: "Safety", navFaq: "FAQ", navCta: "Join the beta",
+    navHow: "How it works", navSafety: "Safety", navTeam: "Behind Eight", navFaq: "FAQ", navCta: "Join the beta",
     heroEyebrow: "Closed beta · Argentina",
     heroTitle: "Sometimes you just need someone to&nbsp;listen.",
     heroLede: "Eight is an app for eight-minute text conversations with a real person who listens. No advice you didn’t ask for, no followers, nothing to explain.",
@@ -48,6 +48,28 @@
     rec2B: "If you clicked, you can talk again. Only with mutual consent, kept in a private list nobody else sees.",
     rec3T: "Listening well adds up",
     rec3B: "When you listen with care, you earn credits to talk with the AI listener another time.",
+    filmKicker: "In 30 seconds", filmTitle: "See what Eight is.",
+    filmAlt: "30-second video: someone types a message and deletes it; then opens Eight and talks for eight minutes with a person who listens.",
+    teamKicker: "Behind Eight", teamTitle: "How we look after your data and how we moderate.",
+    teamBody: "What happens on the other side, plainly: who sees what and how decisions are made.",
+    dataTitle: "How we handle your data",
+    data1: "Other people only see your name. Your country and age range, only if you choose.",
+    data2: "Your email and date of birth are never shown to other people.",
+    data3: "Usage metrics never include the content of your messages.",
+    data4: "Only the Eight team sees your account data, for safety, moderation and support. It isn’t sold or shared.",
+    data5: "You can delete your account from the app whenever you want.",
+    modTitle: "How we moderate",
+    mod1: "Every message goes through an automatic check before it reaches the other person.",
+    mod2: "Reports and blocked messages go to a queue the team reviews, oldest first.",
+    mod3: "Decisions go from lightest to strongest: dismiss, warn, strike, restrict or suspend. The strongest ones ask for confirmation.",
+    mod4: "Buying something in Eight never removes a strike or a sanction.",
+    mod5: "Every team action is recorded in an audit log: who did it and when.",
+    staffKicker: "For the team", staffTitle: "Are you part of the Eight team?",
+    staffBody: "The backoffice is the internal tool to moderate and see how Eight is doing. You sign in only with a staff account (admin or analyst) and two-step verification.",
+    staff1: "Overview: do people feel heard?", staff2: "Moderation: reports and automatic blocks.", staff3: "Users: an account’s profile, by email.", staff4: "Audit: every decision, recorded.",
+    staffNote: "On the team but no access yet? Ask the person who runs Eight.",
+    staffCta: "Open the backoffice",
+    staffAlt: "45-second video with sample data: signing in with two-step verification, the overview, the moderation queue, an account’s profile and the audit log.",
     safeKicker: "Safety",
     safeTitle: "A space that’s genuinely looked after.",
     safeBody: "Eight is not an anonymous random chat. It’s a moderated community with authenticated accounts.",
@@ -60,7 +82,7 @@
     isnt2: "It’s not an emergency service.",
     isnt3: "It’s not a social network: no followers, no feed, no likes.",
     isnt4: "It’s not a dating app.",
-    isntHelp: "The Help section in the app lists official resources for your country. If you’re in danger, contact your local emergency services.",
+    isntHelp: "In the app’s Help section you can call your country’s emergency services or your important numbers in one tap. If you’re in danger, call emergency services right away.",
     faqKicker: "FAQ",
     faqTitle: "What you might be wondering.",
     q1: "Does Eight replace therapy?",
@@ -153,7 +175,7 @@
   var hasIO = "IntersectionObserver" in window;
 
   /* Reveal on scroll */
-  var revealTargets = document.querySelectorAll(".sec-head, .card, .step, .features li, .isnt, .faq__list, .beta__copy, .ink, .unsent__copy, .vignette");
+  var revealTargets = document.querySelectorAll(".sec-head, .card, .step, .features li, .isnt, .faq__list, .beta__copy, .ink, .unsent__copy, .vignette, .team__card, .staff");
   if (hasIO && !reduce) {
     var ro = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
@@ -164,6 +186,25 @@
       ro.observe(el);
     });
   }
+
+  /* Videos: each section shows only once its file exists (assets/video/…). */
+  var BACKOFFICE_URL = ""; // e.g. "https://admin.example.com" when the backoffice is hosted; empty hides the button
+  var boBtn = document.querySelector("[data-backoffice]");
+  if (boBtn && BACKOFFICE_URL) { boBtn.href = BACKOFFICE_URL; boBtn.rel = "noopener"; boBtn.hidden = false; }
+  Array.prototype.forEach.call(document.querySelectorAll("video[data-video]"), function (v) {
+    var box = v.closest("[data-video-wrap]") || v.closest("section");
+    v.addEventListener("loadedmetadata", function () {
+      if (box) box.hidden = false;
+      var staff = v.closest(".staff"); if (staff) staff.classList.add("has-video");
+      if (v.hasAttribute("data-autoplay") && !reduce && hasIO) {
+        var vo = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); } });
+        }, { threshold: 0.4 });
+        vo.observe(v);
+      }
+    }, { once: true });
+    v.src = v.getAttribute("data-video");
+  });
 
   /* Unsent message vignette */
   var vText = document.getElementById("vigText");

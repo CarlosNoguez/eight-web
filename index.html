@@ -6,7 +6,7 @@
 <title>Eight — 8 minutos. Alguien escucha.</title>
 <meta name="claude:search" content="Landing page for Eight, a mobile app for eight-minute text conversations with someone who listens. Visitors read how it works, the safety model and FAQs, switch between Spanish and English, and join a closed beta list. Calm light design with illustrated hills, a soft sun, a phone mockup and one dark ink section.">
 <meta name="description" content="Eight es una app para conversaciones de texto de ocho minutos con una persona real que te escucha. Moderada, para mayores de 18. Beta cerrada en Argentina.">
-<meta name="theme-color" content="#F3F5F4">
+<meta name="theme-color" content="#E9EFEB">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eight">
 <meta property="og:title" content="Eight — 8 minutos. Alguien escucha.">
@@ -29,6 +29,7 @@
     </a>
     <nav class="nav__links" aria-label="Secciones" data-i18n-attr="aria-label:navLabel">
       <a href="#como" data-i18n="navHow">Cómo funciona</a>
+      <a href="#ia" data-i18n="navAi">Nuestra IA</a>
       <a href="#seguridad" data-i18n="navSafety">Seguridad</a>
       <a href="#equipo" data-i18n="navTeam">Detrás de Eight</a>
       <a href="#faq" data-i18n="navFaq">Preguntas</a>
@@ -50,7 +51,7 @@
   <svg class="hero__bg" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 300C180 230 330 220 520 270S860 360 1040 300 1300 210 1440 240V520H0z" fill="#E2F0E1"/>
     <path d="M0 380C220 320 420 330 640 380S1020 440 1200 390 1380 350 1440 360V520H0z" fill="#D5E5F4" opacity=".75"/>
-    <path d="M0 450C260 410 480 420 720 455S1160 490 1440 440V520H0z" fill="#F7F4EF"/>
+    <path d="M0 450C260 410 480 420 720 455S1160 490 1440 440V520H0z" fill="#F0EBE3"/>
   </svg>
   <div class="wrap hero__in">
     <div class="hero__copy">
@@ -192,7 +193,7 @@
         </svg>
         <h3 class="h3" data-i18n="howAiT">Oyente de IA</h3>
         <p class="card__sub" data-i18n="howAiS">Cuando preferís escribirle a una IA</p>
-        <p class="body" data-i18n="howAiB">Un oyente de inteligencia artificial, siempre identificado como tal. Nunca se hace pasar por una persona y nunca da diagnósticos.</p>
+        <p class="body" data-i18n="howAiB">Un oyente de inteligencia artificial hecho por Eight, sin servicios de IA de otras empresas. Siempre se presenta como IA, nunca se hace pasar por una persona y nunca da diagnósticos.</p>
       </li>
     </ol>
     <p class="note" data-i18n="howNote">Solo texto: sin voz, sin video, sin fotos. La otra persona solo ve tu nombre. Tu país y tu rango de edad, solo si vos querés.</p>
@@ -248,7 +249,7 @@
       <article class="step">
         <span class="step__n" aria-hidden="true">01</span>
         <h3 class="h3" data-i18n="rec1T">Una breve evaluación</h3>
-        <p class="body" data-i18n="rec1B">Al terminar, cada persona cuenta en pocos toques cómo se sintió la conversación. Eso ayuda a cuidar la comunidad.</p>
+        <p class="body" data-i18n="rec1B">Al terminar, cada persona cuenta en pocos toques cómo se sintió la conversación, ahí mismo o hasta 7 días después. Eso ayuda a cuidar la comunidad.</p>
       </article>
       <article class="step">
         <span class="step__n" aria-hidden="true">02</span>
@@ -266,6 +267,31 @@
         <circle cx="40" cy="60" r="7" fill="#88A99E"/><circle cx="560" cy="60" r="7" fill="#D7BFA7"/>
       </svg>
     </div>
+  </div>
+</section>
+
+<!-- 5b. NUESTRA IA -->
+<section class="ai" id="ia" aria-labelledby="ai-title">
+  <div class="wrap ai__in">
+    <header class="sec-head ai__head">
+      <p class="kicker" data-i18n="aiKicker">Nuestra IA</p>
+      <h2 id="ai-title" class="h2" data-i18n="aiTitle">Una IA propia, hecha para escuchar.</h2>
+      <p class="body" data-i18n="aiBody">El Oyente de IA no depende de servicios ni de APIs de IA de otras empresas: es una IA que construimos y entrenamos en Eight. Tiene un solo objetivo: ayudarte a aclararte y a sentirte escuchado. Nunca a convencerte de nada.</p>
+    </header>
+    <ul class="features ai__list">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 19 20 9l12 10v12a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="#E2F0E1" stroke="#4F7468" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="24" r="3.4" fill="none" stroke="#4F7468" stroke-width="1.8"/></svg>
+        <div><h3 class="h4" data-i18n="ai1T">Hecha en casa</h3><p class="body" data-i18n="ai1B">La desarrollamos y la entrenamos nosotros, en equipos propios. Lo que le escribís no se manda a empresas de IA externas.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 31 10v9c0 7-4.6 12.4-11 15-6.4-2.6-11-8-11-15v-9z" fill="#D5E5F4" stroke="#3E5F7A" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 20h10" stroke="#3E5F7A" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div><h3 class="h4" data-i18n="ai2T">Siempre con límites</h3><p class="body" data-i18n="ai2B">Se presenta como IA y no da diagnósticos. Cada mensaje pasa por controles de seguridad antes y después de la respuesta, y esos controles no se pueden apagar.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="13" width="26" height="15" rx="7.5" fill="#E2F0E1" stroke="#4F7468" stroke-width="1.8"/><circle cx="25.5" cy="20.5" r="4.4" fill="#4F7468"/></svg>
+        <div><h3 class="h4" data-i18n="ai4T">Aprende con permiso</h3><p class="body" data-i18n="ai4B">Mejora con lo que el equipo le enseña y con charlas de personas que tienen activada la opción para eso, sin nombres ni datos personales. La apagás cuando quieras.</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -327,6 +353,8 @@
           <li data-i18n="data3">Las métricas de uso nunca incluyen el contenido de tus mensajes.</li>
           <li data-i18n="data4">Los datos de tu cuenta los ve solo el equipo de Eight, para la seguridad, la moderación y el soporte. No se venden ni se comparten.</li>
           <li data-i18n="data5">Podés borrar tu cuenta desde la app cuando quieras.</li>
+          <li data-i18n="data6">La IA de Eight corre en servidores de Eight: lo que le escribís no se manda a empresas de IA externas.</li>
+          <li data-i18n="data7">Con la opción “Usar mis charlas para mejorar la IA de Eight” activada, tus charlas pueden servir para entrenarla, sin nombres ni datos personales y solo si todas las personas de la charla también la tienen activada. La cambiás en Cuenta → Privacidad.</li>
         </ul>
       </article>
       <article class="team__card">
@@ -344,12 +372,14 @@
       <div class="staff__copy">
         <p class="kicker kicker--light" data-i18n="staffKicker">Para el equipo</p>
         <h3 class="staff__title" data-i18n="staffTitle">¿Sos parte del equipo de Eight?</h3>
-        <p class="body--light" data-i18n="staffBody">El backoffice es la herramienta interna para moderar y ver cómo está funcionando Eight. Se entra solo con una cuenta de staff (admin o analyst) y verificación en dos pasos.</p>
+        <p class="body--light" data-i18n="staffBody">El backoffice es la herramienta interna para moderar y ver cómo está funcionando Eight. Se entra solo con una cuenta de staff (admin o analyst) y verificación en dos pasos. La sección IA es solo para admin.</p>
         <ul class="staff__list">
           <li data-i18n="staff1">Resumen: ¿la gente se siente escuchada?</li>
           <li data-i18n="staff2">Moderación: reportes y bloqueos automáticos.</li>
           <li data-i18n="staff3">Usuarios: la ficha de una cuenta, por email.</li>
           <li data-i18n="staff4">Auditoría: cada decisión, registrada.</li>
+          <li data-i18n="staff5">IA: reglas del equipo, laboratorio para probar respuestas y ver qué control actuó, y material de conocimiento.</li>
+          <li data-i18n="staff6">Entrenamientos y modelos: con límites para la placa de video, y activar una versión pide otra vez la verificación en dos pasos.</li>
         </ul>
         <a class="btn staff__btn" data-backoffice href="#" hidden data-i18n="staffCta">Entrar al backoffice</a>
       </div>
@@ -382,7 +412,7 @@
       </details>
       <details>
         <summary><span data-i18n="q4">¿Qué es el Oyente de IA?</span><i aria-hidden="true"></i></summary>
-        <p data-i18n="a4">Es un oyente de inteligencia artificial para cuando preferís escribirle a una IA. Siempre se presenta como IA, nunca finge ser una persona y nunca da diagnósticos. Podés usarlo con créditos que ganás escuchando a otras personas.</p>
+        <p data-i18n="a4">Es un oyente de inteligencia artificial para cuando preferís escribirle a una IA. Es una IA propia de Eight: no usamos servicios de IA de otras empresas, así que lo que le escribís no sale hacia ellas. Siempre se presenta como IA, nunca finge ser una persona y nunca da diagnósticos. Si aparece una señal de crisis, te lleva a la sección Ayuda. Podés usarlo con créditos que ganás escuchando a otras personas.</p>
       </details>
       <details>
         <summary><span data-i18n="q5">¿Y si estoy pasando un momento muy difícil?</span><i aria-hidden="true"></i></summary>
@@ -395,6 +425,10 @@
       <details>
         <summary><span data-i18n="q7">¿Qué datos guarda Eight y quién los ve?</span><i aria-hidden="true"></i></summary>
         <p data-i18n="a7">Para usar Eight necesitás una cuenta con tu email y tu fecha de nacimiento. Esos datos los usa solo el equipo de Eight, para la seguridad, la moderación y el soporte; no se muestran a otras personas, no se venden y no se comparten. El detalle va a estar en la Política de privacidad (borrador, próximamente).</p>
+      </details>
+      <details>
+        <summary><span data-i18n="q8">¿Usan mis charlas para entrenar la IA?</span><i aria-hidden="true"></i></summary>
+        <p data-i18n="a8">Hay una opción para eso en Cuenta → Privacidad: “Usar mis charlas para mejorar la IA de Eight”. La podés apagar cuando quieras. Solo se usan charlas en las que todas las personas tienen la opción activada y en las que no hubo una situación de crisis, y antes se les quitan nombres, teléfonos, documentos, direcciones y otros datos personales. Si la apagás o borrás tu cuenta, tus charlas salen de los datos para entrenar; lo que ya se usó en un entrenamiento anterior no se puede deshacer.</p>
       </details>
     </div>
   </div>

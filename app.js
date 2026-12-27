@@ -260,6 +260,26 @@
     langHooks.push(queueScroll);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueScroll);
   }
+
+  /* Hero hills: each layer drifts a little less than the page */
+  var hero = document.querySelector(".hero"), heroBg = document.querySelector(".hero__bg");
+  if (hero && heroBg && !reduce) {
+    var hills = Array.prototype.slice.call(heroBg.querySelectorAll("path")), rates = [0.03, 0.06, 0.1];
+    var heroY = 0, unit = 1, lastShift = null;
+    scrollJobs.push({
+      read: function () {
+        heroY = Math.min(Math.max(window.scrollY, 0), hero.offsetTop + hero.offsetHeight);
+        // Page px to SVG units; half the travel on phones.
+        unit = 520 / (heroBg.getBoundingClientRect().height || 520) * (window.innerWidth <= 640 ? 0.5 : 1);
+      },
+      write: function () {
+        var shift = heroY * unit;
+        if (shift === lastShift) return;
+        lastShift = shift;
+        hills.forEach(function (p, i) { p.style.transform = "translateY(" + (-shift * rates[i]).toFixed(2) + "px)"; });
+      }
+    });
+  }
   queueScroll();
 
   /* Reveal on scroll. Once an element is in, every trace of the entrance is removed,

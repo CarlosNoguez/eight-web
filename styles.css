@@ -141,6 +141,13 @@ html[lang="en"] .lang::before{transform:translateX(100%)}
 .unsent__question{grid-column:1/-1;text-align:center;font-family:var(--display);font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 96;font-size:clamp(1.6rem,1.1rem + 2vw,2.5rem);line-height:1.2;letter-spacing:-.015em;color:var(--sageDeep);margin-top:56px;opacity:1;text-wrap:balance}
 .unsent__question.is-on{opacity:1}
 
+/* side margins: the canvas sits over the section backgrounds and under the content */
+main{isolation:isolate}
+main>section:not(.hero)>.wrap{position:relative;z-index:1}
+.sides{display:none}
+@media (min-width:1360px){.sides{display:block;position:sticky;top:0;z-index:0;width:100%;height:100vh;margin-bottom:-100vh;pointer-events:none}}
+@media print{.sides{display:none}}
+
 /* sections */
 .sec-head{max-width:640px;margin-bottom:56px}
 .sec-head .h2{margin-bottom:16px}

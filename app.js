@@ -176,8 +176,32 @@
   var initial = (qs === "en" || qs === "es") ? qs : (stored() || "es");
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) {
-    b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); store(l); apply(l); });
+    b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); store(l); changeLang(l); });
   });
+
+  /* Text crossfade between languages. Never on first load; the last click always wins. */
+  var wanted = null;
+  function changeLang(l) {
+    wanted = l;
+    if (reduce || !document.startViewTransition) { apply(l); return; }
+    var vt = document.startViewTransition(function () { if (wanted !== lang) apply(wanted); });
+    fading = vt;
+    var over = function () { if (fading === vt) fading = null; };
+    // A newer click skips the running fade; that rejection is expected.
+    vt.finished.then(over, over);
+    [vt.ready, vt.updateCallbackDone].forEach(function (p) { p.catch(function () {}); });
+  }
+  // While it fades, the browser sends every press to <html>. Cut the fade short and hand the click to what is under it.
+  var fading = null, pressed = false;
+  document.addEventListener("pointerdown", function () { pressed = !!fading; if (fading) fading.skipTransition(); }, true);
+  document.addEventListener("click", function (ev) {
+    if (!pressed || ev.target !== doc) return;
+    pressed = false;
+    var under = document.elementFromPoint(ev.clientX, ev.clientY);
+    var control = under && under.closest("a, button, summary, input");
+    if (control) { control.focus({ preventScroll: true }); control.click(); }
+  }, true);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { doc.classList.add("is-ready"); }); });
 
   /* Sticky nav border */
   var nav = document.querySelector(".nav");
@@ -186,6 +210,57 @@
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasIO = "IntersectionObserver" in window;
+
+  /* Scroll work: every read first, then every write, once per frame */
+  var scrollJobs = [], scrollQueued = false;
+  function runScrollJobs() {
+    scrollQueued = false;
+    scrollJobs.forEach(function (j) { j.read(); });
+    scrollJobs.forEach(function (j) { j.write(); });
+  }
+  function queueScroll() { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(runScrollJobs); } }
+  window.addEventListener("scroll", queueScroll, { passive: true });
+  window.addEventListener("resize", queueScroll);
+
+  /* Current section: a line under its link. A section without a link belongs to the one above;
+     before "How it works" and from the beta on there is none. */
+  var links = document.querySelector(".nav__links");
+  if (links) {
+    var line = document.createElement("span");
+    line.className = "nav__line"; line.setAttribute("aria-hidden", "true");
+    links.appendChild(line);
+    var stops = Array.prototype.map.call(links.querySelectorAll("a"), function (a) {
+      return { link: a, section: document.querySelector(a.getAttribute("href")) };
+    }).filter(function (s) { return s.section; });
+    stops.push({ link: null, section: document.getElementById("beta") });
+    var current = null, box = null, placed = "";
+    scrollJobs.push({
+      read: function () {
+        var mark = window.innerHeight * 0.4;
+        current = null;
+        stops.forEach(function (s) { if (s.section.getBoundingClientRect().top <= mark) current = s.link; });
+        box = current && current.offsetWidth ? { x: current.offsetLeft, w: current.offsetWidth } : null;
+      },
+      write: function () {
+        stops.forEach(function (s) {
+          if (!s.link) return;
+          if (s.link === current) s.link.setAttribute("aria-current", "true"); else s.link.removeAttribute("aria-current");
+        });
+        var next = box ? "translateX(" + box.x + "px) scaleX(" + box.w + ")" : "";
+        if (next === placed) return;
+        if (box) {
+          // Coming from nowhere it fades in at its place instead of sliding from the last one.
+          if (!placed) { line.style.transition = "none"; line.style.transform = next; void line.offsetWidth; line.style.transition = ""; }
+          line.style.transform = next;
+        }
+        line.classList.toggle("is-on", !!box);
+        placed = next;
+      }
+    });
+    langHooks.push(queueScroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueScroll);
+  }
+  queueScroll();
 
   /* Reveal on scroll. Once an element is in, every trace of the entrance is removed,
      so its own hover transition is the one that counts. */

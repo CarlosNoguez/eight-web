@@ -57,13 +57,24 @@ a{color:inherit}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .brand__mark{width:15px;height:25px;color:var(--ink)}
 .brand__word{font-family:var(--display);font-size:1.6rem;font-weight:450;font-variation-settings:"SOFT" 100,"opsz" 48;letter-spacing:-.01em;line-height:1}
-.nav__links{display:flex;gap:28px;margin-left:auto}
+.nav__links{position:relative;display:flex;gap:28px;margin-left:auto}
 .nav__links a{text-decoration:none;color:var(--muted);font-size:.98rem;font-weight:500;transition:color .2s}
+.nav__links a[aria-current]{color:var(--ink)}
+.nav__line{position:absolute;left:0;bottom:-5px;width:1px;height:2px;background:var(--sage);transform-origin:0 50%;opacity:0;pointer-events:none;transition:transform var(--glide) var(--ease),opacity .25s ease}
+.nav__line.is-on{opacity:1}
 @media (hover:hover) and (pointer:fine){.nav__links a:hover{color:var(--ink)}}
 .nav__end{display:flex;align-items:center;gap:14px}
-.lang{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
-.lang button{font:600 .8rem/1 var(--sans);letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:8px 11px;border-radius:99px;cursor:pointer;min-width:40px;min-height:32px;transition:transform var(--press-out) var(--ease)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;view-transition-name:lang;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:var(--ink)}
+.is-ready .lang::before{transition:transform var(--glide) var(--ease)}
+html[lang="en"] .lang::before{transform:translateX(100%)}
+.lang button{position:relative;font:600 .8rem/1 var(--sans);letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:8px 11px;border-radius:99px;cursor:pointer;min-width:40px;min-height:32px;transition:transform var(--press-out) var(--ease),color .2s ease}
+.lang button[aria-pressed="true"]{color:#fff}
+/* language change: the text fades, the switch keeps sliding live, and nothing blocks a click meanwhile */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+::view-transition-old(lang){display:none}
+::view-transition-new(lang){animation:none}
 
 /* hero */
 .hero{position:relative;padding:72px 0 120px;overflow:hidden;background:linear-gradient(180deg,var(--canvas) 0%,#E4ECE8 70%,var(--warm) 100%)}

@@ -185,11 +185,25 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasIO = "IntersectionObserver" in window;
 
-  /* Reveal on scroll */
+  /* Reveal on scroll. Once an element is in, every trace of the entrance is removed,
+     so its own hover transition is the one that counts. */
+  function enter(el) {
+    var timer;
+    function done(ev) {
+      if (ev && (ev.target !== el || ev.propertyName !== "transform")) return;
+      clearTimeout(timer);
+      el.removeEventListener("transitionend", done);
+      el.classList.remove("reveal", "is-in");
+      el.style.transitionDelay = "";
+    }
+    el.addEventListener("transitionend", done);
+    timer = setTimeout(done, 700 + (parseFloat(el.style.transitionDelay) || 0));
+    el.classList.add("is-in");
+  }
   var revealTargets = document.querySelectorAll(".sec-head, .card, .step, .features li, .isnt, .faq__list, .beta__copy, .ink, .unsent__copy, .vignette, .team__card, .staff");
   if (hasIO && !reduce) {
     var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { ro.unobserve(e.target); enter(e.target); } });
     }, { rootMargin: "0px 0px 10% 0px" });
     Array.prototype.forEach.call(revealTargets, function (el, i) {
       el.classList.add("reveal");

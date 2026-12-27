@@ -127,7 +127,9 @@ a{color:inherit}
 .how{padding:120px 0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{position:relative;background:#fff;border-radius:var(--r);padding:36px 32px 38px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(31,45,56,.04),0 24px 48px -20px rgba(31,45,56,.2)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(31,45,56,.04),0 24px 48px -20px rgba(31,45,56,.2)}
+}
 .card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;opacity:.55}
 .card--sage::after{background:var(--sageWash)}.card--mist::after{background:var(--mist)}.card--sand::after{background:var(--sandWash)}
 .card>*{position:relative;z-index:1}
@@ -287,6 +289,7 @@ details p{padding:0 56px 26px 4px;color:var(--muted);font-size:1.04rem;max-width
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .caret{display:none}
   .js .reveal{opacity:1;transform:none}
+  .card:hover{transform:none}
 }
 
 /* video */

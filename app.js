@@ -38,7 +38,10 @@
     minTitle: "A short time, designed to feel light.",
     minBody: "Eight minutes is enough to say what’s weighing on you and feel heard. When it ends, it ends: no loose threads, no obligation to come back.",
     minNo1: "No followers.", minNo2: "No judgement.", minNo3: "No strings.",
-    dialCaption: "minutes to talk",
+   
+    demoLabel: "See both sides of a talk", demoTalk: "Talk", demoListen: "Listen",
+    demoTalkNote: "You talk: eight minutes to say what’s on your mind. Each message is checked before it arrives.",
+    demoListenNote: "You listen: eight minutes to be there for someone. Each message is checked before it arrives.",
     recKicker: "Reciprocity",
     recTitle: "Today someone listens to you, tomorrow you listen.",
     recBody: "We all need to be heard sometimes. On Eight, listening goes both ways.",
@@ -120,7 +123,7 @@
     footFine: "Eight is not a health or emergency service. App for adults 18+. © 2026 Eight.",
     /* attributes */
     navLabel: "Sections", langLabel: "Language", phoneLabel: "Example of a conversation on Eight",
-    dialLabel: "6 minutes and 12 seconds left", bigDialLabel: "A circular clock counting eight minutes",
+    dialLabel: "6 minutes and 12 seconds left",
     emailPh: "you@email.com", legalLabel: "Legal documents", brandLabel: "Eight — home"
   };
   var META = {
@@ -401,43 +404,60 @@
     vo.observe(document.querySelector(".vignette"));
   }
 
-  /* Ticks + 8 minute dial */
-  var ticks = document.querySelector(".dial__ticks");
-  if (ticks) {
-    var ns = "http://www.w3.org/2000/svg";
-    for (var t = 0; t < 48; t++) {
-      var a = (t / 48) * Math.PI * 2, major = t % 6 === 0;
-      var r1 = major ? 136 : 139, r2 = 146;
-      var l = document.createElementNS(ns, "line");
-      l.setAttribute("x1", (160 + Math.sin(a) * r1).toFixed(2)); l.setAttribute("y1", (160 - Math.cos(a) * r1).toFixed(2));
-      l.setAttribute("x2", (160 + Math.sin(a) * r2).toFixed(2)); l.setAttribute("y2", (160 - Math.cos(a) * r2).toFixed(2));
-      if (major) { l.setAttribute("stroke", "#A9C6BC"); }
-      ticks.appendChild(l);
+  /* Demo: ocho minutos contados en ocho segundos */
+  var talk = document.getElementById("talkDemo");
+  if (talk) {
+    var MINUTES = 8, MEET = 9, LOOP = 13; // en segundos: fin del reloj, encuentro y vuelta completa
+    var talkTime = document.getElementById("talkTime");
+    var talkLines = Array.prototype.slice.call(talk.querySelectorAll("[data-at]"));
+    var talkRadios = Array.prototype.slice.call(talk.querySelectorAll("[data-set]"));
+    var talkTimer = 0, second = 0;
+    talk.classList.add("is-js");
+
+    var renderTalk = function () {
+      talkTime.textContent = Math.max(0, MINUTES - second) + ":00";
+      talk.toggleAttribute("data-running", second > 0 && second <= MINUTES);
+      talk.toggleAttribute("data-met", second >= MEET);
+      talkLines.forEach(function (l) {
+        var at = Number(l.getAttribute("data-at"));
+        l.toggleAttribute("data-sent", second >= at);
+        l.toggleAttribute("data-checked", second > at);
+      });
+    };
+    var stopTalk = function () { clearInterval(talkTimer); };
+    var playTalk = function () {
+      stopTalk();
+      if (reduce) return;
+      talk.setAttribute("data-live", "");
+      talkTimer = setInterval(function () { second = (second + 1) % LOOP; renderTalk(); }, 1000);
+    };
+    // Cambiar de lado empieza la charla de nuevo, desde 8:00.
+    var selectSide = function (b, focus) {
+      talkRadios.forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+      if (focus) b.focus();
+      var role = b.getAttribute("data-set");
+      if (talk.getAttribute("data-role") === role) return;
+      talk.setAttribute("data-role", role);
+      Array.prototype.forEach.call(talk.querySelectorAll("[data-note]"), function (n) { n.hidden = n.getAttribute("data-note") !== role; });
+      if (reduce) return;
+      second = 0; renderTalk(); playTalk();
+    };
+    talkRadios.forEach(function (b, i) {
+      b.addEventListener("click", function () { selectSide(b); });
+      b.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        selectSide(talkRadios[(i + step + talkRadios.length) % talkRadios.length], true);
+      });
+    });
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) playTalk(); else stopTalk();
+      }).observe(talk);
     }
   }
-  var arc = document.querySelector(".dial__arc");
-  var dTime = document.getElementById("dialTime");
-  var CIRC = 741.4, TOTAL = 480;
-  function setDial(sec) {
-    var m = Math.floor(sec / 60), s = sec % 60;
-    if (dTime) dTime.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
-    if (arc) arc.setAttribute("stroke-dashoffset", (CIRC * (1 - sec / TOTAL)).toFixed(1));
-  }
-  if (arc && dTime && hasIO && !reduce) {
-    // A compressed, gentle countdown: 8 minutes shown in ~32 seconds, then it breathes and restarts.
-    var sec = TOTAL, dInt = null;
-    var dio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && !dInt) {
-          dInt = setInterval(function () {
-            sec -= 15; if (sec < 0) sec = TOTAL;
-            setDial(sec);
-          }, 1000);
-        } else if (!e.isIntersecting && dInt) { clearInterval(dInt); dInt = null; }
-      });
-    }, { threshold: 0.3 });
-    dio.observe(document.querySelector(".dial"));
-  } else { setDial(TOTAL); }
 
   /* Questions: the height follows the click and can turn around halfway.
      Enter and Space reach here too: on a <summary> they fire a click. */

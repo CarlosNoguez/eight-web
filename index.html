@@ -218,20 +218,30 @@
           <li data-i18n="minNo3">Sin compromisos.</li>
         </ul>
       </div>
-      <div class="dial" role="img" aria-label="Un reloj circular que cuenta ocho minutos" data-i18n-attr="aria-label:bigDialLabel">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <defs>
-            <radialGradient id="dialglow" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#88A99E" stop-opacity=".18"/><stop offset="1" stop-color="#88A99E" stop-opacity="0"/></radialGradient>
-          </defs>
-          <circle cx="160" cy="160" r="158" fill="url(#dialglow)"/>
-          <g class="dial__ticks" stroke="#5E7584" stroke-width="2" stroke-linecap="round"></g>
-          <circle cx="160" cy="160" r="118" fill="#223441" stroke="#2F4250" stroke-width="10"/>
-          <circle class="dial__arc" cx="160" cy="160" r="118" fill="none" stroke="#88A99E" stroke-width="10" stroke-linecap="round" stroke-dasharray="741.4" stroke-dashoffset="0" transform="rotate(-90 160 160)"/>
-        </svg>
-        <div class="dial__read">
-          <span class="dial__time" id="dialTime">08:00</span>
-          <span class="dial__label" data-i18n="dialCaption">minutos para hablar</span>
+      <div class="tlk" id="talkDemo" data-role="talk">
+        <div class="tlk__switch" role="radiogroup" aria-label="Mirá los dos lados de una charla" data-i18n-attr="aria-label:demoLabel">
+          <span class="tlk__knob" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-set="talk" data-i18n="demoTalk">Hablar</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-set="listen" data-i18n="demoListen">Escuchar</button>
         </div>
+        <div class="tlk-talk" aria-hidden="true">
+          <div class="tlk-talk__top">
+            <span class="tlk-talk__person tlk-talk__person--other"></span>
+            <span class="tlk-talk__clock">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle class="tlk-talk__arc" cx="32" cy="32" r="28" pathLength="1"/></svg>
+              <span id="talkTime">8:00</span>
+            </span>
+            <span class="tlk-talk__person tlk-talk__person--me"></span>
+          </div>
+          <div class="tlk-talk__chat">
+            <div class="tlk-line" data-by="talker" data-at="1"><span class="tlk-line__bar" style="inline-size:62%"></span><svg class="tlk-line__mark" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 4.75"/></svg></div>
+            <div class="tlk-line" data-by="listener" data-at="2"><span class="tlk-line__bar" style="inline-size:26%"></span><svg class="tlk-line__mark" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 4.75"/></svg></div>
+            <div class="tlk-line" data-by="talker" data-at="4" data-blocked><span class="tlk-line__bar" style="inline-size:48%"></span><svg class="tlk-line__mark" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></div>
+            <div class="tlk-line" data-by="talker" data-at="5"><span class="tlk-line__bar" style="inline-size:70%"></span><svg class="tlk-line__mark" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 4.75"/></svg></div>
+            <div class="tlk-line" data-by="listener" data-at="7"><span class="tlk-line__bar" style="inline-size:32%"></span><svg class="tlk-line__mark" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 4.75"/></svg></div>
+          </div>
+        </div>
+        <p class="tlk__note" id="talkNote" aria-live="polite"><span data-note="talk" data-i18n="demoTalkNote">Hablás vos: ocho minutos para contar lo que te pasa. Cada mensaje se revisa antes de llegar.</span><span data-note="listen" data-i18n="demoListenNote" hidden>Escuchás vos: ocho minutos para acompañar a alguien. Cada mensaje se revisa antes de llegar.</span></p>
       </div>
     </div>
   </div>

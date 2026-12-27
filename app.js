@@ -475,7 +475,8 @@
       msg.classList.toggle("is-error", !ok);
       input.setAttribute("aria-invalid", String(!ok));
       msg.textContent = ok ? META[lang].thanks : META[lang].invalid;
-      if (ok) { input.value = ""; }
+      if (!reduce && msg.animate) msg.animate({ opacity: [0, 1] }, { duration: 250, easing: "ease" });
+      if (ok) { input.value = ""; } else { input.focus(); }
     });
   }
 

@@ -344,6 +344,32 @@
     dio.observe(document.querySelector(".dial"));
   } else { setDial(TOTAL); }
 
+  /* Questions: the height follows the click and can turn around halfway.
+     Enter and Space reach here too: on a <summary> they fire a click. */
+  if (!reduce && Element.prototype.animate) {
+    Array.prototype.forEach.call(document.querySelectorAll(".faq__list details"), function (d) {
+      var summary = d.querySelector("summary"), anim = null;
+      summary.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var opening = !d.open || d.classList.contains("is-closing");
+        var from = d.getBoundingClientRect().height;
+        if (anim) { anim.onfinish = null; anim.cancel(); }
+        d.classList.toggle("is-closing", !opening);
+        if (opening) d.open = true;
+        var full = d.getBoundingClientRect().height;
+        var to = opening ? full : parseFloat(getComputedStyle(summary).height) + d.offsetHeight - d.clientHeight;
+        d.style.overflow = "hidden";
+        anim = d.animate({ height: [from + "px", to + "px"] }, { duration: 350, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+        anim.onfinish = function () {
+          if (!opening) d.open = false;
+          d.classList.remove("is-closing");
+          d.style.overflow = "";
+          anim.cancel(); anim = null;
+        };
+      });
+    });
+  }
+
   /* Beta form: purely local, stores nothing, sends nothing */
   var form = document.getElementById("betaForm");
   if (form) {

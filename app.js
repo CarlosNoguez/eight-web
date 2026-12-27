@@ -144,6 +144,7 @@
   });
 
   var lang = "es";
+  var langHooks = []; // run after every language change, once the new text is in place
   function apply(l) {
     lang = l === "en" ? "en" : "es";
     var dict = lang === "en" ? EN : ES;
@@ -164,6 +165,7 @@
     var msg = document.getElementById("betaMsg");
     if (msg && msg.textContent) msg.textContent = msg.classList.contains("is-error") ? META[lang].invalid : META[lang].thanks;
     restartVignette();
+    langHooks.slice().forEach(function (fn) { fn(); });
   }
 
   function stored() { try { return localStorage.getItem("eight-lang"); } catch (e) { return null; } }
@@ -210,6 +212,35 @@
       el.style.transitionDelay = (el.matches(".card, .step, .features li") ? (Array.prototype.indexOf.call(el.parentNode.children, el) * 60) : 0) + "ms";
       ro.observe(el);
     });
+  }
+
+  /* Phone conversation: messages arrive one by one, once. The hidden state is added here,
+     so without JS (or with reduced motion) all four are simply there. */
+  var chatBody = document.querySelector(".chat__body");
+  if (chatBody && hasIO && !reduce) {
+    var bubbles = Array.prototype.slice.call(chatBody.querySelectorAll(".bubble"));
+    var typing = document.createElement("span"), waitingFor = null;
+    typing.className = "typing"; typing.setAttribute("aria-hidden", "true");
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    chatBody.appendChild(typing);
+    bubbles.forEach(function (b) { b.classList.add("is-waiting"); });
+    var placeTyping = function () { if (waitingFor) typing.style.top = waitingFor.offsetTop + "px"; };
+    var arrive = function (n) {
+      var b = bubbles[n];
+      if (!b) { langHooks.splice(langHooks.indexOf(placeTyping), 1); setTimeout(function () { typing.remove(); }, 400); return; }
+      var them = b.classList.contains("bubble--them");
+      if (them) { waitingFor = b; placeTyping(); typing.classList.add("is-on"); }
+      setTimeout(function () {
+        waitingFor = null; typing.classList.remove("is-on");
+        b.classList.remove("is-waiting");
+        setTimeout(function () { arrive(n + 1); }, 400);
+      }, them ? 900 : 700);
+    };
+    langHooks.push(placeTyping);
+    var cho = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { cho.disconnect(); arrive(0); }
+    }, { threshold: 0.35 });
+    cho.observe(document.querySelector(".phone"));
   }
 
   /* Videos: each section shows only once its file exists (assets/video/…). */
